@@ -1,4 +1,5 @@
 import type {
+  Executive,
   GalleryEntry,
   KnowledgeArticle,
   KnowledgeArticleListItem,
@@ -9,6 +10,7 @@ import type {
   Program,
   Project,
   ProjectListItem,
+  Speaker,
   Service,
   SiteSettingDto,
 } from "./api";
@@ -98,6 +100,7 @@ const projects: Project[] = [
     clientName: "Conc Studio",
     completedDate: "2026-02-14",
     featured: true,
+    showOnConsultingProject: true,
     order: 1,
     seo: {
       metaTitle: "Conc Website Relaunch Project",
@@ -119,6 +122,7 @@ const projects: Project[] = [
     clientName: "Internal Prototype",
     completedDate: "2026-03-05",
     featured: false,
+    showOnConsultingProject: false,
     order: 2,
     seo: {
       metaTitle: "Editorial Operations Toolkit Project",
@@ -132,6 +136,8 @@ const projects: Project[] = [
     services,
   },
 ];
+
+const consultingProjects = projects.filter((project) => project.showOnConsultingProject);
 
 const newsEntries: NewsEntry[] = [
   {
@@ -817,6 +823,198 @@ const programs: Program[] = [
   },
 ];
 
+const speakers: Speaker[] = [
+  {
+    id: 1,
+    name: "Assoc. Prof. Dr. Narin Vachirakul",
+    slug: "narin-vachirakul",
+    role: "Faculty Moderator",
+    organization: "CONC Thammasat",
+    summary:
+      "Leads interdisciplinary executive sessions focused on leadership, public communication, and institutional change.",
+    bio:
+      "<p>Assoc. Prof. Dr. Narin Vachirakul facilitates executive learning formats that connect academic framing with practical implementation. His sessions often bridge leadership communication, strategy alignment, and public-sector transformation.</p>",
+    focusAreas: ["Leadership communication", "Public-sector transformation", "Executive facilitation"],
+    featured: true,
+    order: 1,
+    photo: buildAvatarMedia("NV", "#7c2d12", "#ffedd5", "Assoc. Prof. Dr. Narin Vachirakul avatar"),
+    programs: [
+      {
+        id: 5,
+        title: "CONC Thammasat Forum: Future-ready Leadership in the AI Era",
+        slug: "conc-thammasat-forum-future-ready-leadership-ai",
+        category: "Forum Program",
+        dateLabel: "10 June 2026",
+        startsAt: "2026-06-10",
+      },
+    ],
+    seo: {
+      metaTitle: "Assoc. Prof. Dr. Narin Vachirakul | CONC Speakers",
+      metaDescription: "Faculty moderator and leadership communication speaker for CONC executive programs.",
+      canonicalUrl: "https://conc.example/programs/speakers/narin-vachirakul",
+      noIndex: false,
+      metaImage: null,
+    },
+  },
+  {
+    id: 2,
+    name: "Ms. Ploy Chutima",
+    slug: "ploy-chutima",
+    role: "Transformation Advisor",
+    organization: "CONC Network",
+    summary:
+      "Advises communication, policy translation, and operating-model change for cross-functional leadership teams.",
+    bio:
+      "<p>Ms. Ploy Chutima works with organizations that need to turn strategy into communication routines, governance checkpoints, and collaborative working models across teams.</p>",
+    focusAreas: ["Change communication", "Policy translation", "Operating model design"],
+    featured: true,
+    order: 2,
+    photo: buildAvatarMedia("PC", "#1d4ed8", "#dbeafe", "Ms. Ploy Chutima avatar"),
+    programs: [
+      {
+        id: 5,
+        title: "CONC Thammasat Forum: Future-ready Leadership in the AI Era",
+        slug: "conc-thammasat-forum-future-ready-leadership-ai",
+        category: "Forum Program",
+        dateLabel: "10 June 2026",
+        startsAt: "2026-06-10",
+      },
+    ],
+    seo: {
+      metaTitle: "Ms. Ploy Chutima | CONC Speakers",
+      metaDescription: "Transformation advisor and speaker for CONC programs and leadership forums.",
+      canonicalUrl: "https://conc.example/programs/speakers/ploy-chutima",
+      noIndex: false,
+      metaImage: null,
+    },
+  },
+  {
+    id: 3,
+    name: "Dr. Kanokwan Siri",
+    slug: "kanokwan-siri",
+    role: "Crisis Communication Specialist",
+    organization: "Executive Communication Lab",
+    summary:
+      "Focuses on message discipline, public trust, and communication decisions under time pressure.",
+    bio:
+      "<p>Dr. Kanokwan Siri supports executive teams facing high-stakes communication environments. Her work centers on clarity, sequencing, and stakeholder response under pressure.</p>",
+    focusAreas: ["Crisis communication", "Executive messaging", "Stakeholder response"],
+    featured: false,
+    order: 3,
+    photo: buildAvatarMedia("KS", "#7f1d1d", "#fecaca", "Dr. Kanokwan Siri avatar"),
+    programs: [
+      {
+        id: 6,
+        title: "CONC Thammasat Forum: Public Communication Under Pressure",
+        slug: "conc-thammasat-forum-public-communication-under-pressure",
+        category: "Forum Program",
+        dateLabel: "24 June 2026",
+        startsAt: "2026-06-24",
+      },
+    ],
+    seo: {
+      metaTitle: "Dr. Kanokwan Siri | CONC Speakers",
+      metaDescription: "Crisis communication specialist featured in CONC forum programming.",
+      canonicalUrl: "https://conc.example/programs/speakers/kanokwan-siri",
+      noIndex: false,
+      metaImage: null,
+    },
+  },
+  {
+    id: 4,
+    name: "Dr. Suriya Anantakul",
+    slug: "suriya-anantakul",
+    role: "Strategic Foresight Advisor",
+    organization: "Public Leadership Futures Lab",
+    summary:
+      "Works with public leaders on foresight, uncertainty navigation, and long-range policy thinking.",
+    bio:
+      "<p>Dr. Suriya Anantakul helps leadership teams structure scenario-based discussion, identify strategic signals, and build practical responses to uncertainty in complex institutions.</p>",
+    focusAreas: ["Strategic foresight", "Scenario planning", "Public leadership"],
+    featured: false,
+    order: 4,
+    photo: buildAvatarMedia("SA", "#0f766e", "#ccfbf1", "Dr. Suriya Anantakul avatar"),
+    programs: [
+      {
+        id: 7,
+        title: "CONC Thammasat Forum: Strategic Foresight for Public-sector Leaders",
+        slug: "conc-thammasat-forum-strategic-foresight-public-sector-leaders",
+        category: "Forum Program",
+        dateLabel: "8 July 2026",
+        startsAt: "2026-07-08",
+      },
+    ],
+    seo: {
+      metaTitle: "Dr. Suriya Anantakul | CONC Speakers",
+      metaDescription: "Strategic foresight advisor featured in CONC public leadership programs.",
+      canonicalUrl: "https://conc.example/programs/speakers/suriya-anantakul",
+      noIndex: false,
+      metaImage: null,
+    },
+  },
+];
+
+const executives: Executive[] = [
+  {
+    id: 1,
+    name: "Assoc. Prof. Dr. Narin Vachirakul",
+    slug: "narin-vachirakul",
+    position: "Executive Director",
+    organization: "CONC Thammasat",
+    summary:
+      "Provides strategic direction for executive learning, applied communication programs, and institutional partnerships.",
+    bio:
+      "<p>Assoc. Prof. Dr. Narin Vachirakul oversees CONC program direction, partner engagement, and leadership development priorities. His work connects academic rigor with practical executive education formats for organizations and public-sector teams.</p>",
+    responsibilities: [
+      "Set strategic direction for CONC programs and partnerships",
+      "Oversee executive education quality and institutional alignment",
+      "Represent the center in senior stakeholder engagement",
+    ],
+    expertise: ["Executive education", "Leadership communication", "Institutional strategy"],
+    email: "executive@conc.example",
+    linkedinUrl: null,
+    featured: true,
+    order: 1,
+    photo: buildAvatarMedia("NV", "#7c2d12", "#ffedd5", "Assoc. Prof. Dr. Narin Vachirakul avatar"),
+    seo: {
+      metaTitle: "Assoc. Prof. Dr. Narin Vachirakul | CONC Executive",
+      metaDescription: "Executive Director profile for CONC Thammasat.",
+      canonicalUrl: "https://conc.example/about/executive/narin-vachirakul",
+      noIndex: false,
+      metaImage: null,
+    },
+  },
+  {
+    id: 2,
+    name: "Ms. Ploy Chutima",
+    slug: "ploy-chutima",
+    position: "Partnership and Transformation Lead",
+    organization: "CONC Network",
+    summary:
+      "Coordinates partner needs, implementation planning, and cross-functional program delivery for executive clients.",
+    bio:
+      "<p>Ms. Ploy Chutima works with partners to translate leadership priorities into practical program scopes, communication routines, and delivery plans that teams can act on.</p>",
+    responsibilities: [
+      "Coordinate institutional and business partner relationships",
+      "Shape implementation plans for customized executive programs",
+      "Connect program delivery with stakeholder communication needs",
+    ],
+    expertise: ["Partnership management", "Transformation planning", "Program delivery"],
+    email: "partnerships@conc.example",
+    linkedinUrl: null,
+    featured: false,
+    order: 2,
+    photo: buildAvatarMedia("PC", "#1d4ed8", "#dbeafe", "Ms. Ploy Chutima avatar"),
+    seo: {
+      metaTitle: "Ms. Ploy Chutima | CONC Executive",
+      metaDescription: "Partnership and Transformation Lead profile for CONC.",
+      canonicalUrl: "https://conc.example/about/executive/ploy-chutima",
+      noIndex: false,
+      metaImage: null,
+    },
+  },
+];
+
 const siteSetting: SiteSettingDto = {
   id: 1,
   siteName: "Conc Website",
@@ -1353,6 +1551,56 @@ const pages: Record<string, PageDto> = {
         title: "Want a more maintainable delivery model?",
         description: "Use the project page template to move from examples into a concrete implementation conversation.",
         buttonText: "Contact Us",
+        buttonUrl: "/contact",
+        backgroundImage: null,
+      },
+    ],
+  },
+  "consulting-project": {
+    id: 6,
+    slug: "consulting-project",
+    title: "Consulting Project",
+    seo: {
+      metaTitle: "Consulting Project | CONC",
+      metaDescription: "Browse consulting projects and case references managed from the CONC backend.",
+      canonicalUrl: "https://conc.example/services/consulting-project",
+      noIndex: false,
+      metaImage: null,
+    },
+    sections: [
+      {
+        type: "hero",
+        id: 24,
+        eyebrow: "Consulting Service",
+        title: "Consulting Project",
+        description:
+          "Use this backend-managed page to curate consulting case studies, delivery references, and featured engagements directly from the project database.",
+        primaryButtonText: "Browse All Projects",
+        primaryButtonUrl: "/projects",
+        secondaryButtonText: "Contact Us",
+        secondaryButtonUrl: "/contact",
+        backgroundImage: null,
+      },
+      {
+        type: "projects-list",
+        id: 25,
+        eyebrow: "Project Database",
+        title: "Selected consulting projects",
+        description:
+          "Editors can manage which consulting projects appear here by updating project records and curating this section from the Strapi page builder.",
+        limit: 6,
+        viewAllText: "All projects",
+        viewAllUrl: "/projects",
+        projects: consultingProjects.length > 0 ? consultingProjects : projects,
+      },
+      {
+        type: "call-to-action",
+        id: 26,
+        eyebrow: "Next Step",
+        title: "Need a consulting engagement shaped around a real delivery problem?",
+        description:
+          "Use this page to move from example projects into a scoped conversation about advisory support, implementation priorities, and team outcomes.",
+        buttonText: "Talk To CONC",
         buttonUrl: "/contact",
         backgroundImage: null,
       },
@@ -2029,10 +2277,12 @@ export const fallbackContent = {
   services,
   projects,
   programs,
+  speakers,
+  executives,
   newsEntries,
   knowledgeArticles,
   galleryEntries,
-  projectList: projects.map<ProjectListItem>(({ id, title, slug, summary, clientName, completedDate, featured, order }) => ({
+  projectList: projects.map<ProjectListItem>(({ id, title, slug, summary, clientName, completedDate, featured, showOnConsultingProject, order }) => ({
     id,
     title,
     slug,
@@ -2040,6 +2290,7 @@ export const fallbackContent = {
     clientName,
     completedDate,
     featured,
+    showOnConsultingProject,
     order,
   })),
   newsList: newsEntries.map<NewsListItem>(({ id, title, slug, content, publishedDate }) => ({
